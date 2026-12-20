@@ -2,6 +2,8 @@
 
 Local, offline speech-to-text dictation for Omarchy and Arch Linux.
 
+**Website:** https://peshian.github.io/pFlow-Omarchy/
+
 > **Early initial build:** This is a first public preview. Dictation works, but the app is not finished and rough edges are expected.
 
 ## Download
