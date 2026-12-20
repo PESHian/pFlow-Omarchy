@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
+  <ItemGroup><EmbeddedResource Include="Resources/DictionaryEnglishWords.txt" LogicalName="PFlow.DictionaryEnglishWords" /><EmbeddedResource Include="../../shared/us-english/rules.json" LogicalName="PFlow.USSpelling" /><EmbeddedResource Include="../../shared/settings.json" LogicalName="PFlow.SettingsCopy" /></ItemGroup>
+<ItemGroup><InternalsVisibleTo Include="PFlow.Tests" /><InternalsVisibleTo Include="PFlow.LiveTests" /><InternalsVisibleTo Include="PFlow.WindowsTests" /></ItemGroup>
+  <PropertyGroup>
+    <ViewerPython Condition="'$(OS)' == 'Windows_NT'">python</ViewerPython>
+    <ViewerPython Condition="'$(ViewerPython)' == ''">python3</ViewerPython>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../../fixtures/remote-viewers.json" LogicalName="PFlow.RemoteViewers" />
+  </ItemGroup>
+  <Target Name="ValidateRemoteViewers" BeforeTargets="GetAssemblyAttributes">
+    <Exec Command="&quot;$(ViewerPython)&quot; ../../scripts/tests/test_remote_viewers.py" />
+    <GetFileHash Files="../../fixtures/remote-viewers.json" Algorithm="SHA256">
+      <Output TaskParameter="Hash" PropertyName="ViewerListHash" />
+    </GetFileHash>
+    <ItemGroup>
+      <AssemblyMetadata Include="RemoteViewersSHA256" Value="$(ViewerListHash)" />
+    </ItemGroup>
+  </Target>
+</Project>

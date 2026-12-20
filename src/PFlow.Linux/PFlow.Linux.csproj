@@ -1,0 +1,63 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <DefineConstants>$(DefineConstants);LINUX</DefineConstants>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>pflow</AssemblyName>
+    <RootNamespace>PFlow.Linux</RootNamespace>
+    <Version>2026.2.0</Version>
+    <Company>Pesh</Company>
+    <Product>pFlow</Product>
+    <Deterministic>true</Deterministic>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="GirCore.Gtk-4.0" Version="0.8.1" />
+    <PackageReference Include="Tmds.DBus.Protocol" Version="0.95.2" />
+    <EmbeddedResource Include="../../core/pflow/fixtures/remote-viewers.json" LogicalName="remote-viewers.json" />
+    <ProjectReference Include="..\..\core\pflow\windows\PFlow.Core\PFlow.Core.csproj" />
+    <Content Include="../../core/pflow/windows/PFlow.App/Licenses/Whisper-*;../../core/pflow/windows/PFlow.App/Licenses/Parakeet-*;../../core/pflow/windows/PFlow.App/Licenses/ONNX-Runtime-*;../../core/pflow/windows/PFlow.App/Licenses/sherpa-onnx-*"
+             Link="Licenses/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../core/pflow/shared/sounds/*" Link="sounds/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Compile Include="../../core/pflow/windows/PFlow.App/RecordingSound.cs" Link="Audio/RecordingSound.cs" />
+    <Compile Include="../../core/pflow/windows/PFlow.App/LocalTextModel.cs;../../core/pflow/windows/PFlow.App/PartialDownloads.cs" LinkBase="Reports" />
+    <Using Include="PFlow.Core" />
+    <Using Include="System.Diagnostics" />
+    <Using Include="System.Runtime.InteropServices" />
+    <Content Include="Assets\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\..\core\pflow\Sources\Resources\PeshMark.png" Link="Assets\PeshMark.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleToAttribute">
+      <_Parameter1>PFlow.Linux.Tests</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+  <Target Name="ValidateRemoteViewers" BeforeTargets="PrepareResources;GetAssemblyAttributes">
+    <Error Condition="!Exists('../../core/pflow/fixtures/remote-viewers.json')" Text="Shared remote-viewers.json is missing." />
+    <Error Condition="!Exists('../../core/pflow/scripts/tests/test_remote_viewers.py')" Text="Shared test_remote_viewers.py is missing." />
+    <Error Condition="!Exists('../../scripts/check-remote-viewers.py')" Text="Linux check-remote-viewers.py is missing." />
+    <Exec Command="python3 &quot;../../core/pflow/scripts/tests/test_remote_viewers.py&quot;" />
+    <Exec Command="python3 &quot;../../scripts/check-remote-viewers.py&quot; &quot;../../core/pflow/fixtures/remote-viewers.json&quot;" />
+    <GetFileHash Files="../../core/pflow/fixtures/remote-viewers.json" Algorithm="SHA256">
+      <Output TaskParameter="Hash" ItemName="_EmbeddedViewerHash" />
+    </GetFileHash>
+    <Error Condition="'@(_EmbeddedViewerHash)' != '50880DFD60FB4B8865979D6320B2525E8FFBA79E6DD20892B9FC571160BC7BED'"
+           Text="Shared remote-viewers.json SHA-256 mismatch: @(_EmbeddedViewerHash)." />
+    <ItemGroup>
+      <AssemblyMetadata Include="LinuxRemoteViewersSHA256" Value="@(_EmbeddedViewerHash)" />
+    </ItemGroup>
+  </Target>
+  <Target Name="BuildDumpGuard" BeforeTargets="PrepareForBuild"
+          Inputs="no-core.c;../no-core.h" Outputs="$(IntermediateOutputPath)libpflow-no-core.so">
+    <MakeDir Directories="$(IntermediateOutputPath)" />
+    <Exec Command="cc -O2 -shared -fPIC -o &quot;$(IntermediateOutputPath)libpflow-no-core.so&quot; no-core.c" />
+  </Target>
+  <ItemGroup>
+    <Content Include="$(IntermediateOutputPath)libpflow-no-core.so" Link="libpflow-no-core.so" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

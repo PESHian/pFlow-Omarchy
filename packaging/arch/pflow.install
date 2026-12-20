@@ -1,0 +1,192 @@
+# The incoming Arch scriptlet and Debian preinst both run before old files disappear.
+_pflow_safe() {
+    [ ! -L "$1" ] && [ "$(stat -c %u "$1")" = 0 ] || return 1
+    mode=$(stat -c %a "$1") || return 1
+    [ $((0$mode & 022)) = 0 ] && return 0
+    # Earlier Debian archives shipped root:root 0775/0664. Accept that only
+    # for the old package when no unprivileged account belongs to group 0.
+    [ "$platform" = debian ] && [ "${2:-}" = legacy ] && [ $((0$mode & 002)) = 0 ] &&
+        [ "$(stat -c %g "$1")" = 0 ] &&
+        getent group 0 | grep -Eq '^[^:]+:[^:]+:0:(root)?$' &&
+        getent passwd | awk -F: '$4 == 0 && $3 != 0 { exit 1 }'
+}
+
+_pflow_source() {
+    [ -f "$1" ] && _pflow_safe "$1" legacy
+}
+
+# Only remove regular pack files from our own staging names under a trusted root.
+_pflow_tidy() (
+    for parent in /var /var/lib /var/lib/pflow /var/lib/pflow/Listeners; do
+        [ -d "$parent" ] && _pflow_safe "$parent" || exit 0
+    done
+    base=/var/lib/pflow/Listeners/$1
+    shift
+    for dir in "$base".new.???????? "$base".new.????????.previous; do
+        [ -d "$dir" ] && _pflow_safe "$dir" || continue
+        (
+            while [ "$#" -gt 0 ]; do
+                item=$dir/$1
+                if [ -f "$item" ] && _pflow_safe "$item"; then rm -f -- "$item"; fi
+                shift 3
+            done
+        )
+        rmdir -- "$dir" 2>/dev/null || :
+    done
+)
+
+_pflow_pack() (
+    src=$1 dest=/var/lib/pflow/Listeners/$2
+    shift 2
+    for parent in /usr /usr/lib /var /var/lib; do
+        [ -d "$parent" ] && _pflow_safe "$parent" || exit 1
+    done
+    for parent in /usr/lib/pflow /usr/lib/pflow/models "$src"; do
+        [ -d "$parent" ] && _pflow_safe "$parent" legacy || exit 1
+    done
+    for parent in /var/lib/pflow /var/lib/pflow/Listeners; do
+        [ -d "$parent" ] || mkdir -m755 "$parent" || exit 2
+        _pflow_safe "$parent" || exit 1
+    done
+    _valid() {
+        [ -f "$1" ] && _pflow_safe "$1" && [ "$(stat -c %s "$1")" = "$2" ] &&
+            [ "$(sha256sum "$1" | cut -d' ' -f1)" = "$3" ]
+    }
+    _complete() {
+        while [ "$#" -gt 0 ]; do
+            _valid "$dest/$1" "$2" "$3" || return 1
+            shift 3
+        done
+    }
+    if [ -e "$dest" ] || [ -L "$dest" ]; then
+        [ -d "$dest" ] && _pflow_safe "$dest" || exit 1
+        _complete "$@" && exit 0
+    fi
+    tmp=$(mktemp -d "$dest.new.XXXXXXXX") || exit 2
+    trap 'rm -rf -- "$tmp"' EXIT
+    while [ "$#" -gt 0 ]; do
+        file=$src/$1
+        _pflow_source "$file" || exit 1
+        { [ "$(stat -c %a "$file")" = 644 ] && ln "$file" "$tmp/$1" 2>/dev/null; } ||
+            cp --reflink=always "$file" "$tmp/$1" 2>/dev/null ||
+            cp --reflink=never "$file" "$tmp/$1" || exit 2
+        [ "$(stat -c %a "$tmp/$1")" = 644 ] || chmod 644 "$tmp/$1" || exit 2
+        _valid "$tmp/$1" "$2" "$3" || exit 3
+        shift 3
+    done
+    chmod 755 "$tmp" || exit 2
+    # A rollback to a full package may have restored a good copy of a damaged
+    # import. Keep the old directory intact until its replacement is verified.
+    if [ -d "$dest" ]; then
+        mv -T "$dest" "$tmp.previous" || exit 2
+    fi
+    if ! mv -T "$tmp" "$dest"; then
+        [ ! -d "$tmp.previous" ] || mv -T "$tmp.previous" "$dest"
+        exit 2
+    fi
+    trap - EXIT
+)
+
+_pflow_preserve() (
+    models=/usr/lib/pflow/models
+    for pack in whisper-small parakeet-v3-int8; do
+        case "$pack" in
+            whisper-small)
+                name="Whisper Small"
+                source_path=$models/ggml-small.bin
+                set -- "$models" "$pack" ggml-small.bin 487601967 1be3a9b2063867b937e64e2ec7483364a79917e157fa98c5d94b5c1fffea987b ;;
+            parakeet-v3-int8)
+                name=Parakeet
+                source_path=$models/$pack
+                set -- "$models/$pack" "$pack" \
+                    encoder.int8.onnx 652282294 1afbe69c1ffdabee94755f42e4daf1d93549131a3da11356bda84fcef0f2c479 \
+                    decoder.int8.onnx 11845274 0222a86147299d4dee90edf95b6d13827edb42ad8b7c9cf0b2582f030937c0b5 \
+                    joiner.int8.onnx 6355277 cbd02f3696e9944970111fb439d9c3fd365a80374565f13f2b9c7007d253fc98 \
+                    tokens.txt 93939 d58544679ea4bc6ac563d1f545eb7d474bd6cfa467f0a6e2c1dc1c7d37e3c35d ;;
+        esac
+        if [ ! -e "$source_path" ] && [ ! -L "$source_path" ]; then
+            shift
+            _pflow_tidy "$@"
+            continue
+        fi
+        if _pflow_pack "$@"; then
+            shift
+            _pflow_tidy "$@"
+            rmdir "/var/lib/pflow/Listeners/$pack.failed" 2>/dev/null || true
+        else
+            failure=$?
+            if [ "$platform" = debian ]; then
+                case "$failure" in
+                    2) echo "pFlow couldn’t save $name. The update stopped. Free up space, check that you can save files on this drive and run the update again." >&2 ;;
+                    3) echo "pFlow couldn’t verify $name. The update stopped. Remove pFlow, install it again and download $name again in Settings." >&2 ;;
+                    *) echo "pFlow couldn’t safely use the files for $name. The update stopped. Remove pFlow, install it again and download $name again in Settings." >&2 ;;
+                esac
+                exit 1
+            fi
+            if _pflow_safe /var/lib/pflow && _pflow_safe /var/lib/pflow/Listeners; then
+                mkdir -m755 "/var/lib/pflow/Listeners/$pack.failed" 2>/dev/null || true
+            fi
+            echo "pFlow couldn’t keep $name. You can still dictate with Whisper Base. To get $name again, open Settings and choose Speech listeners." >&2
+        fi
+    done
+)
+# End shared preservation
+
+pre_upgrade() {
+    platform=arch _pflow_preserve
+}
+
+_reload_services() {
+    if command -v systemctl >/dev/null 2>&1 && [ -d /run/systemd/system ]; then
+        systemctl daemon-reload || true
+    fi
+    if command -v ibus >/dev/null 2>&1; then
+        ibus write-cache --system || true
+    fi
+}
+
+post_install() {
+    if command -v systemd-sysusers >/dev/null 2>&1; then
+        systemd-sysusers /usr/lib/sysusers.d/pflow.conf || true
+    fi
+    _reload_services
+    if command -v systemctl >/dev/null 2>&1 && [ -d /run/systemd/system ]; then
+        systemctl enable --now pflow-keyd.service || true
+    fi
+}
+
+post_upgrade() {
+    _reload_services
+    if command -v systemctl >/dev/null 2>&1 && [ -d /run/systemd/system ]; then
+        systemctl try-restart pflow-keyd.service || true
+    fi
+}
+
+pre_remove() {
+    if command -v systemctl >/dev/null 2>&1 && [ -d /run/systemd/system ]; then
+        systemctl disable --now pflow-keyd.service || true
+    fi
+    if [ -x /usr/lib/pflow/pflow-gnome-restore ]; then
+        while IFS=: read -r user _ uid _ _ home_dir _; do
+            case "$uid" in ''|*[!0-9]*) continue ;; esac
+            [ "$uid" -ge 1000 ] && [ "$uid" -lt 65534 ] && [ -d "$home_dir" ] || continue
+            rfile="${home_dir}/.config/pflow/gnome-input-restore.json"
+            if [ -S "/run/user/${uid}/bus" ] && command -v systemd-run >/dev/null 2>&1; then
+                rc=0
+                systemd-run --user --machine="${user}@" --wait --collect --pipe /usr/lib/pflow/pflow-gnome-restore --uninstall "$rfile" || rc=$?
+                echo "pflow pre_remove: restore uid=${uid} mode=session rc=${rc}"
+            elif [ -f "$rfile" ] || [ -f "${home_dir}/.config/dconf/user" ]; then
+                rt="$(mktemp -d)" && chown "${uid}" "$rt" && chmod 700 "$rt"
+                rc=0
+                runuser -u "$user" -- env "HOME=${home_dir}" "XDG_CONFIG_HOME=${home_dir}/.config" "XDG_RUNTIME_DIR=${rt}" dbus-run-session -- /usr/lib/pflow/pflow-gnome-restore --uninstall "$rfile" || rc=$?
+                rm -rf "$rt"
+                echo "pflow pre_remove: restore uid=${uid} mode=offline rc=${rc}"
+            fi
+        done < /etc/passwd
+    fi
+}
+
+post_remove() {
+    echo "pFlow kept shared listeners in /var/lib/pflow/Listeners. Each account keeps its downloaded listeners in its own data folder."
+    _reload_services
+}

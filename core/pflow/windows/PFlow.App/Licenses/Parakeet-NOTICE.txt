@@ -1,0 +1,13 @@
+NVIDIA Parakeet TDT 0.6B v3
+Copyright NVIDIA Corporation. Licensed under Creative Commons Attribution 4.0 International.
+https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3
+Model revision: 541d1f99c6b0c3cd0b11a95167540bb8edefd82b
+
+ONNX conversion and int8 quantization by the sherpa-onnx project. This is a modified, quantized version of the NVIDIA model.
+https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8
+https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8.tar.bz2
+CC BY 4.0 terms: https://creativecommons.org/licenses/by/4.0/
+No endorsement by NVIDIA or sherpa-onnx is implied.
+
+Runtime: sherpa-onnx 2.0.3, Apache-2.0, repository commit 38016c6e0622e90bf417c35e8b47e0eb805af417.
+ONNX Runtime 1.28.2, MIT. Its license and third-party notices are included alongside this notice.

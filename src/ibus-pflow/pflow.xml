@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component>
+    <name>dev.pesh.pflow</name>
+    <description>pFlow Dictation input method</description>
+    <exec>/usr/lib/pflow/ibus-engine-pflow --ibus</exec>
+    <version>2026.2.0</version>
+    <author>Pesh</author>
+    <license>MIT</license>
+    <homepage>https://github.com/PESHian/pFlow-Omarchy</homepage>
+    <textdomain>pflow</textdomain>
+    <engines>
+        <engine>
+            <name>pflow</name>
+            <language>en</language>
+            <license>MIT</license>
+            <author>Pesh</author>
+            <layout>default</layout>
+            <longname>pFlow Dictation</longname>
+            <description>Local speech-to-text dictation passthrough engine</description>
+            <rank>0</rank>
+            <symbol>pF</symbol>
+        </engine>
+    </engines>
+</component>

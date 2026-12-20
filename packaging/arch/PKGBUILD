@@ -1,0 +1,51 @@
+# Maintainer: Pesh <304202647+PESHian@users.noreply.github.com>
+pkgname=pflow
+pkgver=2026.2.0
+pkgrel=16
+pkgdesc='Local offline speech-to-text dictation for Linux'
+arch=('x86_64' 'aarch64')
+url='https://github.com/PESHian/pFlow-Omarchy'
+license=('MIT')
+depends=('openssl' 'gcc-libs' 'gtk4' 'gtk4-layer-shell' 'pipewire-pulse' 'libpulse')
+optdepends=(
+    'fcitx5: live words at cursor on Hyprland/Wayland'
+    'ibus: live words at cursor and delivery on GNOME Wayland'
+)
+makedepends=('cmake' 'gcc' 'pkgconf' 'fcitx5' 'ibus' 'wayland' 'wayland-protocols' 'libx11' 'cairo')
+options=('!strip' '!debug')
+install=pflow.install
+
+build() {
+    local root="${PFLOW_SRC_ROOT:-$startdir/../..}"
+    cmake -S "$root/src/pflow-keyd" -B build-keyd -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
+    cmake --build build-keyd -j
+
+    cmake -S "$root/src/pflow-wl-helper" -B build-wl -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
+    cmake --build build-wl -j
+
+    cmake -S "$root/src/pflow-capsule-x11" -B build-x11 -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
+    cmake --build build-x11 -j
+
+    cmake -S "$root/src/fcitx5-pflow" -B build-fcitx5 -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
+    cmake --build build-fcitx5 -j
+
+    local ibus_opt="OFF"
+    if pkg-config --exists ibus-1.0; then ibus_opt="ON"; fi
+    cmake -S "$root/src/ibus-pflow" -B build-ibus -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DBUILD_IBUS_ENGINE="$ibus_opt"
+    cmake --build build-ibus -j
+}
+
+package() {
+    local root="${PFLOW_SRC_ROOT:-$startdir/../..}"
+    install -Dm644 "$root/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    DESTDIR="$pkgdir" cmake --install build-keyd
+    DESTDIR="$pkgdir" cmake --install build-wl
+    DESTDIR="$pkgdir" cmake --install build-x11
+    DESTDIR="$pkgdir" cmake --install build-fcitx5
+    DESTDIR="$pkgdir" cmake --install build-ibus
+    install -Dm755 "$root/scripts/pflow-launch.sh" "$pkgdir/usr/lib/pflow/pflow-launch.sh"
+    install -d "$pkgdir/usr/bin" && ln -sf /usr/lib/pflow/pflow-launch.sh "$pkgdir/usr/bin/pflow"
+    sh "$root/packaging/install-desktop.sh" "$pkgdir"
+    sh "$root/packaging/stage-app.sh" "$PFLOW_APP_STAGE" "$pkgdir/usr/lib/pflow"
+    install -Dm644 /dev/null "$pkgdir/usr/lib/pflow/.package-managed"
+}

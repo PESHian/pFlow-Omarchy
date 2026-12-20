@@ -1,0 +1,227 @@
+{
+  "utm": {
+    "mac": {"bundleIds": ["com.utmapp.UTM"]},
+    "windows": {"processes": [], "classes": [], "processPrefixes": [], "reason": "No identified standalone Windows viewer for this product."},
+    "linux": {"appIds": [], "classes": [], "reason": "No identified standalone Linux viewer for this product."}
+  },
+  "tart": {
+    "mac": {"bundleIds": ["org.cirruslabs.tart", "com.github.cirruslabs.tart"]},
+    "windows": {"processes": [], "classes": [], "processPrefixes": [], "reason": "No identified standalone Windows viewer for this product."},
+    "linux": {"appIds": [], "classes": [], "reason": "No identified standalone Linux viewer for this product."}
+  },
+  "parallels": {
+    "mac": {"bundleIds": ["com.parallels.desktop.console", "com.parallels.desktop.appstore"]},
+    "windows": {"processes": [], "classes": [], "processPrefixes": [], "reason": "No identified standalone Windows viewer for this product."},
+    "linux": {"appIds": [], "classes": [], "reason": "No identified standalone Linux viewer for this product."}
+  },
+  "vmware": {
+    "mac": {"bundleIds": ["com.vmware.fusion"]},
+    "windows": {"processes": ["vmware", "vmplayer", "vmware-vmx"], "classes": [], "processPrefixes": []},
+    "linux": {"appIds": ["vmware", "vmplayer", "vmware-vmx"], "classes": ["vmware"]}
+  },
+  "vmrc": {
+    "mac": {"bundleIds": ["com.vmware.vmrc"]},
+    "windows": {"processes": ["vmrc"], "classes": [], "processPrefixes": []},
+    "linux": {"appIds": ["vmrc"], "classes": []}
+  },
+  "virtualbox": {
+    "mac": {"bundleIds": ["org.virtualbox.app.VirtualBoxVM"]},
+    "windows": {"processes": ["VirtualBoxVM"], "classes": [], "processPrefixes": []},
+    "linux": {"appIds": ["VirtualBoxVM"], "classes": ["VirtualBoxVM"]}
+  },
+  "hyperv": {
+    "mac": {"bundleIds": [], "reason": "No identified standalone Mac viewer for this product."},
+    "windows": {"processes": ["vmconnect"], "classes": [], "processPrefixes": []},
+    "linux": {"appIds": [], "classes": [], "reason": "No identified standalone Linux viewer for this product."}
+  },
+  "qemu": {
+    "mac": {"bundleIds": [], "reason": "No identified standalone Mac viewer for this product."},
+    "windows": {"processes": [], "classes": [], "processPrefixes": ["qemu-system-"]},
+    "linux": {"appIds": ["qemu-system-x86_64", "qemu-system-aarch64", "QEMU", "qemu-kvm"], "classes": ["Qemu"]}
+  },
+  "boxes": {
+    "mac": {"bundleIds": [], "reason": "No identified standalone Mac viewer for this product."},
+    "windows": {"processes": [], "classes": [], "processPrefixes": [], "reason": "No identified standalone Windows viewer for this product."},
+    "linux": {"appIds": ["org.gnome.Boxes", "gnome-boxes"], "classes": []}
+  },
+  "virtManager": {
+    "mac": {"bundleIds": [], "reason": "No identified standalone Mac viewer for this product."},
+    "windows": {"processes": [], "classes": [], "processPrefixes": [], "reason": "No identified standalone Windows viewer for this product."},
+    "linux": {"appIds": ["virt-manager", "org.virt_manager.virt-manager"], "classes": ["Virtual Machine Manager"]}
+  },
+  "virtViewer": {
+    "mac": {"bundleIds": [], "reason": "No identified standalone Mac viewer for this product."},
+    "windows": {"processes": ["virt-viewer", "remote-viewer"], "classes": [], "processPrefixes": []},
+    "linux": {"appIds": ["virt-viewer", "remote-viewer", "org.virt_manager.virt-viewer"], "classes": ["Virt-viewer", "Remote-viewer"]}
+  },
+  "windowsApp": {
+    "mac": {"bundleIds": ["com.microsoft.rdc.macos"]},
+    "windows": {"processes": ["mstsc", "msrdc", "Windows365"], "classes": ["TscShellContainerClass"], "processPrefixes": []},
+    "linux": {"appIds": [], "classes": [], "reason": "No identified standalone Linux viewer for this product."}
+  },
+  "screenSharing": {
+    "mac": {"bundleIds": ["com.apple.ScreenSharing"]},
+    "windows": {"processes": [], "classes": [], "processPrefixes": [], "reason": "No identified standalone Windows viewer for this product."},
+    "linux": {"appIds": [], "classes": [], "reason": "No identified standalone Linux viewer for this product."}
+  },
+  "realVNC": {
+    "mac": {"bundleIds": ["com.realvnc.vncviewer"]},
+    "windows": {"processes": ["vncviewer"], "classes": [], "processPrefixes": ["VNC-Viewer-"]},
+    "linux": {"appIds": ["vncviewer"], "classes": ["Vncviewer"]}
+  },
+  "tigerVNC": {
+    "mac": {"bundleIds": ["com.tigervnc.tigervnc"]},
+    "windows": {"processes": ["vncviewer"], "classes": [], "processPrefixes": ["vncviewer-", "vncviewer64-"]},
+    "linux": {"appIds": ["TigerVNC", "xtigervncviewer"], "classes": ["TigerVNC"]}
+  },
+  "tightVNC": {
+    "mac": {"bundleIds": [], "reason": "No identified standalone Mac viewer for this product."},
+    "windows": {"processes": ["tvnviewer"], "classes": [], "processPrefixes": []},
+    "linux": {"appIds": [], "classes": [], "reason": "No identified standalone Linux viewer for this product."}
+  },
+  "screens": {
+    "mac": {"bundleIds": ["com.edovia.screens.5"]},
+    "windows": {"processes": [], "classes": [], "processPrefixes": [], "reason": "No identified standalone Windows viewer for this product."},
+    "linux": {"appIds": [], "classes": [], "reason": "No identified standalone Linux viewer for this product."}
+  },
+  "jumpDesktop": {
+    "mac": {"bundleIds": ["com.p5sys.jump.mac.viewer", "com.p5sys.jump.mac.viewer.web"]},
+    "windows": {"processes": ["JumpDesktop"], "classes": [], "processPrefixes": []},
+    "linux": {"appIds": [], "classes": [], "reason": "No identified standalone Linux viewer for this product."}
+  },
+  "royalTSX": {
+    "mac": {"bundleIds": ["com.lemonmojo.RoyalTSX.App"]},
+    "windows": {"processes": ["RoyalTS"], "classes": [], "processPrefixes": []},
+    "linux": {"appIds": [], "classes": [], "reason": "No identified standalone Linux viewer for this product."}
+  },
+  "anyDesk": {
+    "mac": {"bundleIds": ["com.philandro.anydesk"]},
+    "windows": {"processes": ["AnyDesk"], "classes": [], "processPrefixes": []},
+    "linux": {"appIds": ["anydesk", "com.anydesk.Anydesk"], "classes": []}
+  },
+  "teamViewer": {
+    "mac": {"bundleIds": ["com.teamviewer.TeamViewer", "com.teamviewer.Desktop", "com.teamviewer.TeamViewerHost", "com.teamviewer.TeamViewerQS"]},
+    "windows": {"processes": ["TeamViewer"], "classes": [], "processPrefixes": []},
+    "linux": {"appIds": ["TeamViewer", "TeamViewerQS", "TeamViewerHost", "com.teamviewer.TeamViewer", "com.teamviewer.TeamViewerHost"], "classes": []}
+  },
+  "rustDesk": {
+    "mac": {"bundleIds": ["com.carriez.rustdesk"]},
+    "windows": {"processes": ["RustDesk"], "classes": [], "processPrefixes": ["rustdesk-"]},
+    "linux": {"appIds": ["rustdesk", "com.rustdesk.RustDesk"], "classes": []}
+  },
+  "parsec": {
+    "mac": {"bundleIds": ["tv.parsec.www"]},
+    "windows": {"processes": ["parsecd"], "classes": [], "processPrefixes": []},
+    "linux": {"appIds": ["parsecd", "Parsec", "com.parsecgaming.parsec"], "classes": []}
+  },
+  "chromeRemoteDesktop": {
+    "mac": {"bundleIds": [], "reason": "Browser viewer. The host is not the viewer and ordinary browser windows must stay editable."},
+    "windows": {"processes": [], "classes": [], "processPrefixes": [], "reason": "Browser viewer. The host is not the viewer and ordinary browser windows must stay editable."},
+    "linux": {"appIds": [], "classes": [], "reason": "Browser viewer. The host is not the viewer and ordinary browser windows must stay editable."}
+  },
+  "citrix": {
+    "mac": {"bundleIds": ["com.citrix.receiver.icaviewer.mac"]},
+    "windows": {"processes": ["wfica32", "CDViewer"], "classes": [], "processPrefixes": []},
+    "linux": {"appIds": ["wfica"], "classes": []}
+  },
+  "remmina": {
+    "mac": {"bundleIds": [], "reason": "No identified standalone Mac viewer for this product."},
+    "windows": {"processes": [], "classes": [], "processPrefixes": [], "reason": "No identified standalone Windows viewer for this product."},
+    "linux": {"appIds": ["org.remmina.Remmina", "remmina"], "classes": ["Remmina"]}
+  },
+  "krdc": {
+    "mac": {"bundleIds": [], "reason": "No identified standalone Mac viewer for this product."},
+    "windows": {"processes": [], "classes": [], "processPrefixes": [], "reason": "No identified standalone Windows viewer for this product."},
+    "linux": {"appIds": ["org.kde.krdc", "krdc"], "classes": ["KRDC"]}
+  },
+  "gnomeConnections": {
+    "mac": {"bundleIds": [], "reason": "No identified standalone Mac viewer for this product."},
+    "windows": {"processes": [], "classes": [], "processPrefixes": [], "reason": "No identified standalone Windows viewer for this product."},
+    "linux": {"appIds": ["org.gnome.Connections", "gnome-connections"], "classes": []}
+  },
+  "freeRDP": {
+    "mac": {"bundleIds": [], "reason": "No identified standalone Mac viewer for this product."},
+    "windows": {"processes": ["wfreerdp", "sdl3-freerdp"], "classes": [], "processPrefixes": []},
+    "linux": {"appIds": ["xfreerdp", "wlfreerdp", "sdl-freerdp", "xfreerdp3", "wlfreerdp3", "sdl-freerdp3"], "classes": ["xfreerdp", "wlfreerdp"]}
+  },
+  "vinagre": {
+    "mac": {"bundleIds": [], "reason": "No identified standalone Mac viewer for this product."},
+    "windows": {"processes": [], "classes": [], "processPrefixes": [], "reason": "No identified standalone Windows viewer for this product."},
+    "linux": {"appIds": ["vinagre", "org.gnome.Vinagre"], "classes": []}
+  },
+  "gtkVNC": {
+    "mac": {"bundleIds": [], "reason": "No identified standalone Mac viewer for this product."},
+    "windows": {"processes": [], "classes": [], "processPrefixes": [], "reason": "No identified standalone Windows viewer for this product."},
+    "linux": {"appIds": ["gvncviewer"], "classes": []}
+  },
+  "rdesktop": {
+    "mac": {"bundleIds": [], "reason": "No identified standalone Mac viewer for this product."},
+    "windows": {"processes": [], "classes": [], "processPrefixes": [], "reason": "No identified standalone Windows viewer for this product."},
+    "linux": {"appIds": ["rdesktop"], "classes": []}
+  },
+  "horizon": {
+    "mac": {"bundleIds": ["com.vmware.horizon", "com.omnissa.horizon.client.mac"]},
+    "windows": {"processes": ["vmware-view", "horizon-client"], "classes": [], "processPrefixes": []},
+    "linux": {"appIds": ["vmware-view"], "classes": []}
+  },
+  "noMachine": {
+    "mac": {"bundleIds": ["com.nomachine.nxdock"]},
+    "windows": {"processes": ["nxplayer"], "classes": [], "processPrefixes": []},
+    "linux": {"appIds": ["nxplayer"], "classes": ["Nxplayer"]}
+  },
+  "splashtop": {
+    "mac": {"bundleIds": ["com.splashtop.stb.macosx"]},
+    "windows": {"processes": ["strwinclt"], "classes": [], "processPrefixes": []},
+    "linux": {"appIds": ["splashtop-business"], "classes": []}
+  },
+  "virtualBuddy": {
+    "mac": {"bundleIds": ["codes.rambo.VirtualBuddy"]},
+    "windows": {"processes": [], "classes": [], "processPrefixes": [], "reason": "No identified standalone Windows viewer for this product."},
+    "linux": {"appIds": [], "classes": [], "reason": "No identified standalone Linux viewer for this product."}
+  },
+  "wlroots": {
+    "mac": {"bundleIds": [], "reason": "Nested Linux desktop only."},
+    "windows": {"processes": [], "classes": [], "processPrefixes": [], "reason": "Nested Linux desktop only."},
+    "linux": {"appIds": ["wlroots"], "classes": ["wlroots"]}
+  },
+  "sway": {
+    "mac": {"bundleIds": [], "reason": "Nested Linux desktop only."},
+    "windows": {"processes": [], "classes": [], "processPrefixes": [], "reason": "Nested Linux desktop only."},
+    "linux": {"appIds": ["sway"], "classes": ["sway"]}
+  },
+  "hyprland": {
+    "mac": {"bundleIds": [], "reason": "Nested Linux desktop only."},
+    "windows": {"processes": [], "classes": [], "processPrefixes": [], "reason": "Nested Linux desktop only."},
+    "linux": {"appIds": ["Hyprland", "org.hyprland.Hyprland"], "classes": ["Hyprland", "org.hyprland.Hyprland"]}
+  },
+  "weston": {
+    "mac": {"bundleIds": [], "reason": "Nested Linux desktop only."},
+    "windows": {"processes": [], "classes": [], "processPrefixes": [], "reason": "Nested Linux desktop only."},
+    "linux": {"appIds": ["weston", "org.freedesktop.weston"], "classes": ["weston", "org.freedesktop.weston"]}
+  },
+  "xephyr": {
+    "mac": {"bundleIds": [], "reason": "Nested Linux desktop only."},
+    "windows": {"processes": [], "classes": [], "processPrefixes": [], "reason": "Nested Linux desktop only."},
+    "linux": {"appIds": ["Xephyr"], "classes": ["Xephyr"]}
+  },
+  "xnest": {
+    "mac": {"bundleIds": [], "reason": "Nested Linux desktop only."},
+    "windows": {"processes": [], "classes": [], "processPrefixes": [], "reason": "Nested Linux desktop only."},
+    "linux": {"appIds": ["Xnest"], "classes": ["Xnest"]}
+  },
+  "kwin": {
+    "mac": {"bundleIds": [], "reason": "Nested Linux desktop only."},
+    "windows": {"processes": [], "classes": [], "processPrefixes": [], "reason": "Nested Linux desktop only."},
+    "linux": {"appIds": ["kwin_wayland"], "classes": ["kwin_wayland"]}
+  },
+  "niri": {
+    "mac": {"bundleIds": [], "reason": "Nested Linux desktop only."},
+    "windows": {"processes": [], "classes": [], "processPrefixes": [], "reason": "Nested Linux desktop only."},
+    "linux": {"appIds": ["niri"], "classes": ["niri"]}
+  },
+  "mutter": {
+    "mac": {"bundleIds": [], "reason": "Nested Linux desktop only."},
+    "windows": {"processes": [], "classes": [], "processPrefixes": [], "reason": "Nested Linux desktop only."},
+    "linux": {"appIds": ["mutter-devkit", "org.gnome.Mutter.Devkit"], "classes": ["mutter-devkit", "org.gnome.Mutter.Devkit"]}
+  }
+}

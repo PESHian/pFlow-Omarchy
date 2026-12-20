@@ -1,0 +1,122 @@
+[
+  {
+    "name": "pair-01-1",
+    "target": "Wix",
+    "text": "Set up Wix authentication for the fictional shop."
+  },
+  {
+    "name": "pair-01-2",
+    "target": "wicks",
+    "text": "There are several wicks on a candle."
+  },
+  {
+    "name": "pair-02-1",
+    "target": "right",
+    "text": "Turn right at the next corner."
+  },
+  {
+    "name": "pair-02-2",
+    "target": "write",
+    "text": "Please write a note to the team."
+  },
+  {
+    "name": "pair-03-1",
+    "target": "their",
+    "text": "Their garden has three apple trees."
+  },
+  {
+    "name": "pair-03-2",
+    "target": "there",
+    "text": "Leave the parcel over there."
+  },
+  {
+    "name": "pair-04-1",
+    "target": "sea",
+    "text": "The small boat sailed across the sea."
+  },
+  {
+    "name": "pair-04-2",
+    "target": "see",
+    "text": "I can see the small boat."
+  },
+  {
+    "name": "pair-05-1",
+    "target": "flower",
+    "text": "The yellow flower opened this morning."
+  },
+  {
+    "name": "pair-05-2",
+    "target": "flour",
+    "text": "Add a cup of flour to the dough."
+  },
+  {
+    "name": "pair-06-1",
+    "target": "brake",
+    "text": "Press the brake before the corner."
+  },
+  {
+    "name": "pair-06-2",
+    "target": "break",
+    "text": "Take a short break after lunch."
+  },
+  {
+    "name": "pair-07-1",
+    "target": "pair",
+    "text": "I bought a pair of wool socks."
+  },
+  {
+    "name": "pair-07-2",
+    "target": "pear",
+    "text": "Slice a ripe pear for dessert."
+  },
+  {
+    "name": "pair-08-1",
+    "target": "principal",
+    "text": "The school principal welcomed the class."
+  },
+  {
+    "name": "pair-08-2",
+    "target": "principle",
+    "text": "Fairness is the main principle of this rule."
+  },
+  {
+    "name": "pair-09-1",
+    "target": "mail",
+    "text": "The letter arrived in the morning mail."
+  },
+  {
+    "name": "pair-09-2",
+    "target": "male",
+    "text": "The male robin has a red chest."
+  },
+  {
+    "name": "pair-10-1",
+    "target": "whole",
+    "text": "We shared the whole loaf at dinner."
+  },
+  {
+    "name": "pair-10-2",
+    "target": "hole",
+    "text": "The rabbit dug a hole in the garden."
+  },
+  {
+    "name": "pair-11-1",
+    "target": "weather",
+    "text": "The weather will be sunny tomorrow."
+  },
+  {
+    "name": "pair-11-2",
+    "target": "whether",
+    "text": "Tell me whether the door is locked."
+  },
+  {
+    "name": "pair-12-1",
+    "target": "site",
+    "text": "The building site is closed today."
+  },
+  {
+    "name": "pair-12-2",
+    "target": "sight",
+    "text": "The mountain was a beautiful sight."
+  }
+]

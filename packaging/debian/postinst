@@ -1,0 +1,17 @@
+#!/bin/sh
+set -e
+
+if [ "$1" = "configure" ]; then
+    if command -v systemd-sysusers >/dev/null 2>&1; then
+        systemd-sysusers /usr/lib/sysusers.d/pflow.conf || true
+    fi
+    if command -v systemctl >/dev/null 2>&1 && [ -d /run/systemd/system ]; then
+        systemctl daemon-reload || true
+        systemctl enable --now pflow-keyd.service || true
+    fi
+    if command -v ibus >/dev/null 2>&1; then
+        ibus write-cache --system || true
+    fi
+fi
+
+exit 0

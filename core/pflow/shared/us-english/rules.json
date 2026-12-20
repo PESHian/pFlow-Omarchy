@@ -1,0 +1,158 @@
+{
+  "version": 1,
+  "rule": "English finished dictation only, before dictionary substitutions and report formatting. Replace whole lowercase words from pairs. Replace a capitalized form only as the first word of a sentence: at text start, after . ! ? followed by whitespace, or after a newline. A period after an abbreviation from abbreviations is not a sentence end. Preserve capitalized words elsewhere, ALL CAPS and mixed case, dictionary heard/replacement phrases, recognition terms, quoted text, URLs and email addresses. If a take contains a spelling instruction (spelled, spelt, spelling, or spell followed by a word), preserve the whole take. Do not normalize other languages, live provisional text, typed text, template names or section headings. No inferred variants or suffix rules.",
+  "pairs": {
+    "colour": "color",
+    "colours": "colors",
+    "coloured": "colored",
+    "colouring": "coloring",
+    "colourful": "colorful",
+    "organise": "organize",
+    "organises": "organizes",
+    "organised": "organized",
+    "organising": "organizing",
+    "organisation": "organization",
+    "organisations": "organizations",
+    "centre": "center",
+    "centres": "centers",
+    "centred": "centered",
+    "centring": "centering",
+    "licence": "license",
+    "licences": "licenses",
+    "travelled": "traveled",
+    "travelling": "traveling",
+    "traveller": "traveler",
+    "travellers": "travelers",
+    "cancelled": "canceled",
+    "cancelling": "canceling",
+    "grey": "gray",
+    "favour": "favor",
+    "favours": "favors",
+    "favourite": "favorite",
+    "favourites": "favorites",
+    "behaviour": "behavior",
+    "behaviours": "behaviors",
+    "honour": "honor",
+    "honours": "honors",
+    "honoured": "honored",
+    "honouring": "honoring",
+    "neighbour": "neighbor",
+    "neighbours": "neighbors",
+    "neighbourhood": "neighborhood",
+    "realise": "realize",
+    "realises": "realizes",
+    "realised": "realized",
+    "realising": "realizing",
+    "recognise": "recognize",
+    "recognises": "recognizes",
+    "recognised": "recognized",
+    "recognising": "recognizing",
+    "analyse": "analyze",
+    "analysed": "analyzed",
+    "analysing": "analyzing",
+    "defence": "defense",
+    "offence": "offense",
+    "jewellery": "jewelry"
+  },
+  "fixtures": [
+    {
+      "input": "The colour is grey. Organise the centre. My licence travelled.",
+      "expected": "The color is gray. Organize the center. My license traveled.",
+      "language": "en",
+      "protected": []
+    },
+    {
+      "input": "COLOUR Colour colour cOlour.",
+      "expected": "COLOUR Colour color cOlour.",
+      "language": "en",
+      "protected": []
+    },
+    {
+      "input": "Colour Centre and my favourite colour.",
+      "expected": "Colour Centre and my favorite color.",
+      "language": "en",
+      "protected": [
+        "Colour Centre"
+      ]
+    },
+    {
+      "input": "Use \"colour\" and ‘centre’, not grey.",
+      "expected": "Use \"colour\" and ‘centre’, not gray.",
+      "language": "en",
+      "protected": []
+    },
+    {
+      "input": "It is spelled colour. Organise it.",
+      "expected": "It is spelled colour. Organise it.",
+      "language": "en",
+      "protected": []
+    },
+    {
+      "input": "Open https://colour.example/centre or colour@centre.example; colour.",
+      "expected": "Open https://colour.example/centre or colour@centre.example; color.",
+      "language": "en",
+      "protected": []
+    },
+    {
+      "input": "La colour et centre.",
+      "expected": "La colour et centre.",
+      "language": "fr",
+      "protected": []
+    },
+    {
+      "input": "Discoloured centres, licence-holder and travelled.",
+      "expected": "Discoloured centers, license-holder and traveled.",
+      "language": "en",
+      "protected": []
+    },
+    {
+      "input": "I met Dr. Grey.",
+      "expected": "I met Dr. Grey.",
+      "language": "en",
+      "protected": []
+    },
+    {
+      "input": "We met at Rogers Centre.",
+      "expected": "We met at Rogers Centre.",
+      "language": "en",
+      "protected": []
+    },
+    {
+      "input": "The Ministry of Defence called.",
+      "expected": "The Ministry of Defence called.",
+      "language": "en",
+      "protected": []
+    },
+    {
+      "input": "Colour matters.",
+      "expected": "Color matters.",
+      "language": "en",
+      "protected": []
+    },
+    {
+      "input": "Grey matters. Colour counts! Organise it? Centre it.\nLicence records.",
+      "expected": "Gray matters. Color counts! Organize it? Center it.\nLicense records.",
+      "language": "en",
+      "protected": []
+    },
+    {
+      "input": "Dr. Grey met Mr. Grey near St. Centre and Mt. Grey.",
+      "expected": "Dr. Grey met Mr. Grey near St. Centre and Mt. Grey.",
+      "language": "en",
+      "protected": []
+    }
+  ],
+  "audioText": "The color of the center is gray. Organize the license records. We traveled with our favorite neighbor. The colour of the centre is grey. Organise the licence records. We travelled with our favourite neighbour.",
+  "abbreviations": [
+    "Dr",
+    "Mr",
+    "Mrs",
+    "Ms",
+    "St",
+    "Mt",
+    "Jr",
+    "Sr",
+    "vs",
+    "etc"
+  ]
+}

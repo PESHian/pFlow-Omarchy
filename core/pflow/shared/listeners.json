@@ -1,0 +1,92 @@
+{
+  "rows": [
+    {"id":"base","name":"Whisper Base","bytes":59707625,"description":"Smallest. Can miss words."},
+    {"id":"whisper","name":"Whisper Small","bytes":487601967,"description":"Many languages, like Chinese and Arabic"},
+    {"id":"parakeet","name":"Parakeet","bytes":670576784,"description":"English and 24 more languages"}
+  ],
+  "order": [
+    {"language":"en","supported":true,"rows":["parakeet","base","whisper"]},
+    {"language":"zh","supported":false,"rows":["whisper","base","parakeet"]}
+  ],
+  "firstChoice": {"new":"base","existingWithoutChoice":"whisper"},
+  "startup": [
+    {"saved":"base","installed":["base","whisper","parakeet"],"supported":true,"active":"base"},
+    {"saved":"whisper","installed":["base","whisper","parakeet"],"supported":true,"active":"whisper"},
+    {"saved":"parakeet","installed":["base","whisper","parakeet"],"supported":true,"active":"parakeet"},
+    {"saved":"parakeet","installed":["base","parakeet"],"supported":true,"active":"parakeet"},
+    {"saved":"parakeet","installed":["base","whisper","parakeet"],"supported":false,"active":"whisper"},
+    {"saved":"parakeet","installed":["base","whisper"],"supported":true,"active":"whisper"},
+    {"saved":"whisper","installed":["base"],"supported":true,"active":"base"},
+    {"saved":"base","installed":["whisper"],"supported":true,"active":"whisper"}
+  ],
+  "fallback": [
+    {"selected":"parakeet","smallReady":true,"order":["parakeet","whisper"]},
+    {"selected":"parakeet","smallReady":false,"order":["parakeet","base"]},
+    {"selected":"whisper","smallReady":true,"order":["whisper"]},
+    {"selected":"base","smallReady":true,"order":["base"]}
+  ],
+  "labels": [
+    "Speech listeners",
+    "Listeners work now. Free up space to keep them after updates.",
+    "Try again",
+    "{name} · {size} MB",
+    "Downloading… {received} of {size} MB",
+    "Stop",
+    "Download paused.",
+    "Delete",
+    "Not for {language}.",
+    "Not for {language}. Download paused.",
+    "Not available on this PC.",
+    "Not available on this PC. Download paused.",
+    "Checking…",
+    "Run pFlow Setup to add Whisper Base.",
+    "Can miss words and finish long recordings slower. For {language}, try {recommended}.",
+    "Damaged. Download again.",
+    "Recommended for {language}. Dictate while it downloads.",
+    "Recommended for {language}.",
+    "In use",
+    "{name} can’t be used right now. pFlow uses this one instead.",
+    "Use",
+    "Resume",
+    "Download again",
+    "Download and use",
+    "Not now"
+  ],
+  "accessibleNames": [
+    "Try again: keep listeners after updates",
+    "Stop downloading {name}",
+    "Delete {name} download",
+    "Try again: {name}",
+    "Use {name}",
+    "Resume downloading {name}",
+    "Download again: {name}",
+    "Download and use {name} ({size} MB)",
+    "Not now: {name}"
+  ],
+  "ui": {
+    "sizeTitle": "{name} · {size} MB",
+    "downloading": "Downloading… {received} of {size} MB",
+    "stop": "Stop",
+    "inUse": "In use",
+    "fallbackNote": "{name} can’t be used right now. pFlow uses this one instead.",
+    "use": "Use",
+    "downloadAndUse": "Download and use",
+    "stopAccessible": "Stop downloading {name}",
+    "useAccessible": "Use {name}",
+    "downloadAndUseAccessible": "Download and use {name} ({size} MB)"
+  },
+  "messages": [
+    "pFlow couldn’t save the download. Check that you can save files here and try again.",
+    "No listener is ready. Run pFlow Setup again.",
+    "Download paused.",
+    "Damaged. Download again.",
+    "The download stopped. Check your connection and try again.",
+    "Not enough space. Free up space and try again.",
+    "Checking…",
+    "Couldn’t start. Still using {active}.",
+    "Finishing dictation. Switching to {name} next.",
+    "Couldn’t save choice. Still using {active}.",
+    "You’re now using {name}.",
+    "pFlow is getting a listener ready. Try the update again when it is done."
+  ]
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "classic",
+    "name": "Classic",
+    "start": "classic-start.wav",
+    "end": "classic-end.wav"
+  },
+  {
+    "id": "soft-chime",
+    "name": "Soft chime",
+    "start": "soft-chime-start.wav",
+    "end": "soft-chime-end.wav"
+  },
+  {
+    "id": "pop",
+    "name": "Pop",
+    "start": "pop-start.wav",
+    "end": "pop-end.wav"
+  },
+  {
+    "id": "tick",
+    "name": "Tick",
+    "start": "tick-start.wav",
+    "end": "tick-end.wav"
+  },
+  {
+    "id": "bell",
+    "name": "Bell",
+    "start": "bell-start.wav",
+    "end": "bell-end.wav"
+  }
+]

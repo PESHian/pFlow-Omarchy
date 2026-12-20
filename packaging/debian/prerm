@@ -1,0 +1,28 @@
+#!/bin/sh
+set -e
+
+if [ "$1" = "remove" ] || [ "$1" = "purge" ]; then
+    if command -v systemctl >/dev/null 2>&1 && [ -d /run/systemd/system ]; then
+        systemctl disable --now pflow-keyd.service || true
+    fi
+    if [ -x /usr/lib/pflow/pflow-gnome-restore ]; then
+        while IFS=: read -r user _ uid _ _ home_dir _; do
+            case "$uid" in ''|*[!0-9]*) continue ;; esac
+            [ "$uid" -ge 1000 ] && [ "$uid" -lt 65534 ] && [ -d "$home_dir" ] || continue
+            rfile="${home_dir}/.config/pflow/gnome-input-restore.json"
+            if [ -S "/run/user/${uid}/bus" ] && command -v systemd-run >/dev/null 2>&1; then
+                rc=0
+                systemd-run --user --machine="${user}@" --wait --collect --pipe /usr/lib/pflow/pflow-gnome-restore --uninstall "$rfile" || rc=$?
+                echo "pflow prerm: restore uid=${uid} mode=session rc=${rc}"
+            elif [ -f "$rfile" ] || [ -f "${home_dir}/.config/dconf/user" ]; then
+                rt="$(mktemp -d)" && chown "${uid}" "$rt" && chmod 700 "$rt"
+                rc=0
+                runuser -u "$user" -- env "HOME=${home_dir}" "XDG_CONFIG_HOME=${home_dir}/.config" "XDG_RUNTIME_DIR=${rt}" dbus-run-session -- /usr/lib/pflow/pflow-gnome-restore --uninstall "$rfile" || rc=$?
+                rm -rf "$rt"
+                echo "pflow prerm: restore uid=${uid} mode=offline rc=${rc}"
+            fi
+        done < /etc/passwd
+    fi
+fi
+
+exit 0

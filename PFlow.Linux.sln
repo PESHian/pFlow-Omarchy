@@ -1,0 +1,36 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PFlow.Core", "core\pflow\windows\PFlow.Core\PFlow.Core.csproj", "{A8F9B301-4E21-4C1A-9F5B-112233445501}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PFlow.Linux", "src\PFlow.Linux\PFlow.Linux.csproj", "{A8F9B301-4E21-4C1A-9F5B-112233445502}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PFlow.Parakeet.Linux", "src\PFlow.Parakeet.Linux\PFlow.Parakeet.Linux.csproj", "{A8F9B301-4E21-4C1A-9F5B-112233445503}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PFlow.Linux.Tests", "tests\PFlow.Linux.Tests\PFlow.Linux.Tests.csproj", "{A8F9B301-4E21-4C1A-9F5B-112233445504}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A8F9B301-4E21-4C1A-9F5B-112233445501}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A8F9B301-4E21-4C1A-9F5B-112233445501}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A8F9B301-4E21-4C1A-9F5B-112233445501}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A8F9B301-4E21-4C1A-9F5B-112233445501}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A8F9B301-4E21-4C1A-9F5B-112233445502}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A8F9B301-4E21-4C1A-9F5B-112233445502}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A8F9B301-4E21-4C1A-9F5B-112233445502}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A8F9B301-4E21-4C1A-9F5B-112233445502}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A8F9B301-4E21-4C1A-9F5B-112233445503}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A8F9B301-4E21-4C1A-9F5B-112233445503}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A8F9B301-4E21-4C1A-9F5B-112233445503}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A8F9B301-4E21-4C1A-9F5B-112233445503}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A8F9B301-4E21-4C1A-9F5B-112233445504}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A8F9B301-4E21-4C1A-9F5B-112233445504}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A8F9B301-4E21-4C1A-9F5B-112233445504}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A8F9B301-4E21-4C1A-9F5B-112233445504}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

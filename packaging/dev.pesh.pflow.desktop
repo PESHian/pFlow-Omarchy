@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=pFlow
+Comment=Push-to-talk dictation
+Exec=/usr/bin/pflow
+Icon=/usr/lib/pflow/Assets/PeshMark.png
+Terminal=false
+Categories=Utility;Accessibility;

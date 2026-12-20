@@ -1,0 +1,14 @@
+#!/bin/sh
+set -e
+
+if [ "$1" = "remove" ] || [ "$1" = "purge" ]; then
+    echo "pFlow kept shared listeners in /var/lib/pflow/Listeners. Each account keeps its downloaded listeners in its own data folder."
+    if command -v systemctl >/dev/null 2>&1 && [ -d /run/systemd/system ]; then
+        systemctl daemon-reload || true
+    fi
+    if command -v ibus >/dev/null 2>&1; then
+        ibus write-cache --system || true
+    fi
+fi
+
+exit 0

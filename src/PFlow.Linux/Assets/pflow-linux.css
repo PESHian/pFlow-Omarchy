@@ -1,0 +1,413 @@
+/* pFlow for Linux — Carbon-Slate Dark / Mineral Light & Phosphor Mint */
+
+.pflow-window {
+  color: @pflow_text;
+  font-family: "Inter", "Cantarell", "Noto Sans", sans-serif;
+  font-size: 13px;
+}
+
+window.pflow-window headerbar,
+window.pflow-window headerbar > windowhandle {
+  background-color: @pflow_canvas;
+  background-image: none;
+  color: @pflow_text;
+  border-bottom: 1px solid @pflow_border;
+  box-shadow: none;
+  min-height: 36px;
+}
+
+window.pflow-window headerbar windowcontrols button {
+  color: @pflow_muted;
+  background-color: transparent;
+  background-image: none;
+  border: none;
+  box-shadow: none;
+}
+
+window.pflow-window headerbar windowcontrols button:hover {
+  color: @pflow_text;
+  background-color: @pflow_hover;
+}
+
+.pflow-linux-badge {
+  font-family: monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: @pflow_accent;
+  background-color: alpha(@pflow_accent, 0.12);
+  border: 1px solid alpha(@pflow_accent, 0.45);
+  border-radius: 5px;
+  padding: 2px 7px;
+}
+
+.pflow-brand-title {
+  font-size: 30px;
+  font-weight: 700;
+  color: @pflow_text;
+}
+
+.pflow-brand-sub {
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: @pflow_muted;
+}
+
+.pflow-gradient-bar {
+  min-height: 2px;
+  border-radius: 1px;
+}
+
+.pflow-section-heading {
+  font-family: monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: @pflow_muted;
+  margin-top: 8px;
+  margin-bottom: 6px;
+}
+
+.pflow-card {
+  background-color: @pflow_card;
+  border: 1px solid @pflow_border;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.pflow-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: @pflow_text;
+}
+
+.pflow-body {
+  font-size: 13px;
+  color: @pflow_text;
+}
+
+.pflow-muted {
+  font-size: 12px;
+  color: @pflow_muted;
+}
+
+.pflow-small-muted {
+  font-size: 11px;
+  color: @pflow_muted;
+}
+
+.pflow-rule {
+  background-color: @pflow_border;
+  min-height: 1px;
+}
+
+.pflow-segment-box {
+  background-color: @pflow_segment;
+  border: 1px solid @pflow_border;
+  border-radius: 8px;
+  padding: 2px;
+}
+
+.pflow-segment-btn {
+  background-color: transparent;
+  background-image: none;
+  border: none;
+  border-radius: 6px;
+  color: @pflow_muted;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  min-height: 26px;
+  box-shadow: none;
+}
+
+.pflow-segment-btn:hover {
+  color: @pflow_text;
+  background-color: @pflow_hover;
+}
+
+.pflow-segment-btn.active {
+  background-color: @pflow_accent;
+  color: @pflow_accent_ink;
+}
+
+.pflow-choice-card {
+  background-color: @pflow_input;
+  background-image: none;
+  border: 1px solid @pflow_border;
+  border-radius: 8px;
+  color: @pflow_text;
+  padding: 10px 8px;
+  box-shadow: none;
+}
+
+.pflow-choice-card:hover {
+  background-color: @pflow_hover;
+}
+
+.pflow-choice-card.active {
+  border: 1.5px solid @pflow_accent;
+  background-color: alpha(@pflow_accent, 0.08);
+}
+
+.pflow-swatch {
+  min-height: 7px;
+  border-radius: 4px;
+}
+
+.pflow-nav-row {
+  background-color: @pflow_card;
+  background-image: none;
+  border: 1px solid @pflow_border;
+  border-radius: 10px;
+  padding: 13px 16px;
+  color: @pflow_text;
+  box-shadow: none;
+}
+
+.pflow-nav-row:hover {
+  background-color: @pflow_hover;
+  border-color: alpha(@pflow_accent, 0.5);
+}
+
+.pflow-nav-badge {
+  background-color: alpha(@pflow_accent, 0.14);
+  border: 1px solid alpha(@pflow_accent, 0.35);
+  border-radius: 7px;
+  color: @pflow_accent;
+  font-family: monospace;
+  font-size: 12px;
+  font-weight: 700;
+  min-width: 28px;
+  min-height: 28px;
+}
+
+.pflow-chevron {
+  font-size: 20px;
+  color: @pflow_muted;
+}
+
+.pflow-btn {
+  background-color: @pflow_tile;
+  background-image: none;
+  border: 1px solid @pflow_border;
+  border-radius: 7px;
+  color: @pflow_text;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 14px;
+  box-shadow: none;
+}
+
+.pflow-btn:hover {
+  background-color: @pflow_hover;
+  border-color: alpha(@pflow_accent, 0.55);
+}
+
+.pflow-btn-sm {
+  padding: 4px 12px;
+  font-size: 12px;
+  border-radius: 99px;
+}
+
+.pflow-listener-block {
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-left-width: 3px;
+  border-radius: 8px;
+  padding: 9px 10px;
+}
+
+.pflow-listener-block.active {
+  background-color: @pflow_tile;
+  border-color: @pflow_accent;
+}
+
+.pflow-in-use-pill {
+  background-color: @pflow_selection;
+  border: 1px solid @pflow_accent;
+  border-radius: 99px;
+  color: @pflow_text;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 10px;
+}
+
+.pflow-listener-notice {
+  background-color: @pflow_tile;
+  border: 1px solid @pflow_border;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.pflow-accent-btn {
+  background-color: @pflow_accent;
+  background-image: none;
+  border: none;
+  border-radius: 7px;
+  color: @pflow_accent_ink;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 18px;
+  min-height: 36px;
+  box-shadow: none;
+}
+
+.pflow-accent-btn:hover {
+  background-color: @pflow_accent_hover;
+}
+
+.pflow-accent-btn:active {
+  background-color: @pflow_accent_pressed;
+}
+
+.pflow-input,
+.pflow-window entry,
+.pflow-window textview,
+.pflow-window textview text {
+  background-color: @pflow_input;
+  color: @pflow_text;
+  border-color: @pflow_border;
+  border-radius: 7px;
+}
+
+.pflow-window entry,
+.pflow-window scrolledwindow.pflow-text-field {
+  background-color: @pflow_input;
+  border: 1px solid @pflow_border;
+  border-radius: 7px;
+}
+
+.pflow-window entry {
+  padding: 6px 10px;
+}
+
+.pflow-window entry:focus-within,
+.pflow-window scrolledwindow.pflow-text-field:focus-within {
+  border-color: @pflow_accent;
+}
+
+.pflow-window dropdown > button {
+  background-color: @pflow_input;
+  background-image: none;
+  border: 1px solid @pflow_border;
+  border-radius: 7px;
+  color: @pflow_text;
+  padding: 6px 10px;
+  box-shadow: none;
+}
+
+.pflow-window checkbutton check {
+  background-color: @pflow_input;
+  border: 1px solid @pflow_border;
+}
+
+.pflow-window checkbutton check:checked {
+  background-color: @pflow_accent;
+  border-color: @pflow_accent;
+  color: @pflow_accent_ink;
+}
+
+.pflow-window switch {
+  background-color: @pflow_tile;
+  border: 1px solid @pflow_border;
+}
+
+.pflow-window switch:checked {
+  background-color: @pflow_accent;
+  border-color: @pflow_accent;
+}
+
+.pflow-banner {
+  background-color: @pflow_banner_bg;
+  border: 1px solid @pflow_banner_border;
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.pflow-stat-number {
+  font-size: 20px;
+  font-weight: 700;
+  color: @pflow_text;
+}
+
+.pflow-history-row {
+  background-color: @pflow_input;
+  border: 1px solid @pflow_border;
+  border-radius: 8px;
+  padding: 9px 12px;
+}
+
+.pflow-history-row:selected {
+  background-color: @pflow_selection;
+  border-color: @pflow_accent;
+}
+
+.pflow-mono {
+  font-family: monospace;
+  font-size: 12px;
+}
+
+/* Transparent overlay surfaces (Capsule, Live Preview, Copy Card) */
+window.pflow-transparent-surface {
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+}
+
+.pflow-floating-card {
+  background-color: @pflow_floating;
+  border: 1px solid @pflow_border;
+  border-top: 2px solid @pflow_accent;
+  border-radius: 10px;
+  padding: 14px 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+}
+
+.pflow-listening-dot {
+  background-color: @pflow_listening;
+  border-radius: 99px;
+  min-width: 8px;
+  min-height: 8px;
+}
+
+.pflow-recording-dot {
+  background-color: @pflow_recording;
+  border-radius: 99px;
+  min-width: 8px;
+  min-height: 8px;
+}
+
+.pflow-live-words {
+  font-size: 14px;
+  line-height: 1.45;
+  color: @pflow_text;
+}
+
+.pflow-copy-words {
+  background-color: @pflow_input;
+  border: 1px solid @pflow_border;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 14px;
+  color: @pflow_text;
+}
+
+.pflow-close-btn {
+  background-color: transparent;
+  background-image: none;
+  border: none;
+  color: @pflow_muted;
+  font-size: 16px;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0;
+  box-shadow: none;
+}
+
+.pflow-close-btn:hover {
+  color: @pflow_text;
+  background-color: @pflow_hover;
+  border-radius: 6px;
+}

@@ -1,0 +1,12 @@
+Package: pflow
+Version: 2026.2.0
+Section: utils
+Priority: optional
+Architecture: amd64
+Maintainer: Pesh <304202647+PESHian@users.noreply.github.com>
+Depends: libgomp1, libssl3, libstdc++6, libgtk-4-1, libpulse0, ibus, libxtst6, libx11-6, libxfixes3, libcairo2
+Recommends: gnome-shell-extension-appindicator, libgtk4-layer-shell0
+Description: Local offline speech-to-text dictation for Linux
+ pFlow transcribes speech locally on your machine and shows live words at the
+ cursor on Wayland desktops (GNOME IBus and Hyprland fcitx5) with safe
+ single-delivery insertion.

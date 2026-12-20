@@ -1,0 +1,113 @@
+{
+  "sections": {
+    "appearance": "Make it yours",
+    "shortcut": "Shortcut",
+    "liveText": "Live text",
+    "dictation": "Dictation",
+    "speech": "Speech recognition",
+    "general": "General",
+    "updates": "Updates",
+    "troubleshooting": "Troubleshooting",
+    "privacy": "Privacy"
+  },
+  "pages": {
+    "templates": {
+      "title": "Templates",
+      "inUse": "In use: {name}",
+      "plain": "Plain dictation"
+    },
+    "statistics": {
+      "title": "Usage statistics",
+      "subtitle": "Words, pace, and apps."
+    },
+    "history": {
+      "title": "View history",
+      "subtitle": "Past dictations you can copy."
+    },
+    "dictionary": {
+      "title": "Dictionary",
+      "subtitle": "Custom words and spellings."
+    }
+  },
+  "shortcut": {
+    "activationKey": "Activation key",
+    "help": "Hold {key} to talk, release to insert. Double-tap for hands-free.",
+    "useAnotherKey": "Use another key",
+    "useAnotherKeyDetail": "Pick any non-typing key.",
+    "pressKey": "Press a key",
+    "cancel": "Cancel",
+    "learningTitle": "Press the key you want to use",
+    "learningEscape": "Press a key and let go. Escape cancels.",
+    "learningMac": "Press a key and let go. Hold fn for an F key. Escape cancels.",
+    "saved": "Activation key saved: {key}.",
+    "canceled": "Key selection canceled."
+  },
+  "switches": {
+    "live": {
+      "title": "Show my words while I talk",
+      "line": "On: words appear at the cursor, or in a preview. Off: words appear after you stop."
+    },
+    "clipboard": {
+      "title": "Keep my words on the clipboard",
+      "line": "On: paste them again. Off: keeps what you copied before."
+    },
+    "sounds": {
+      "title": "Play a sound when recording starts and ends",
+      "line": "On: plays a short sound. Off: silent."
+    },
+    "paragraphs": {
+      "title": "Split long dictations into paragraphs",
+      "line": "On: adds paragraph breaks. Off: one block of text."
+    },
+    "cleanup": {
+      "title": "Tidy up my words after I stop talking",
+      "line": "On: removes filler words and fixes capitals. Off: keeps words as spoken."
+    },
+    "cleanupMac": {
+      "title": "Tidy up my words after I stop talking",
+      "line": "On: fixes punctuation and lists with Apple Intelligence. Off: keeps words as spoken."
+    },
+    "login": {
+      "title": "Open pFlow when I log in",
+      "line": "On: starts automatically. Off: open it yourself."
+    },
+    "log": {
+      "title": "Keep a log to help solve problems",
+      "line": "On: logs app events, never your words. Off: deletes the log."
+    }
+  },
+  "dictation": {
+    "sound": "Sound"
+  },
+  "speech": {
+    "language": "Language",
+    "listeners": "Speech listeners",
+    "micBlocked": "{os} is blocking the microphone.",
+    "openSettings": "Open settings"
+  },
+  "updates": {
+    "checkButton": "Check for updates",
+    "note": "Checks only when you click. Keeps your settings and History."
+  },
+  "troubleshooting": {
+    "saveTitle": "Save the log",
+    "saveDetail": "Export a file to share for help.",
+    "saveButton": "Save log…"
+  },
+  "privacy": {
+    "offline": "Recordings are deleted after processing. If pFlow can't turn one into words, it keeps it so you can try again, until you delete it or quit pFlow. Dictation runs offline with no account or cloud.",
+    "offlineMac": "Recordings are deleted right after use. Dictation runs offline with no account."
+  },
+  "wordLimits": {
+    "appearanceHelp": 0,
+    "pagesSubtitles": 18,
+    "shortcutHelp": 16,
+    "liveTextHelp": 18,
+    "dictationHelp": 40,
+    "speechCard": 33,
+    "generalHelp": 24,
+    "updatesHelp": 12,
+    "troubleshootingHelp": 12,
+    "privacyHelp": 36
+  }
+}
